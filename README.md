@@ -90,8 +90,8 @@ Proyek ini dibuat di Windows dengan Python 3.13.14.
    RTX 4060. Untuk memakai GPU NVIDIA, pasang PyTorch versi CUDA sesuai petunjuk di https://pytorch.org.
 
    Pemasangan library mengunduh sekitar 300 MB dan butuh sekitar 5 sampai 15 menit, tergantung kecepatan internet.
-   Pemasangan berhasil jika baris terakhir diawali `Successfully installed`. Folder `.venv` tidak perlu diaktifkan,
-   karena semua perintah di README ini langsung memanggil `.venv\Scripts\python.exe`.
+   Pemasangan berhasil jika baris terakhir diawali `Successfully installed`. Folder `.venv` tidak wajib diaktifkan,
+   karena perintah di README ini bisa langsung memanggil `.venv\Scripts\python.exe`.
 
 3. *Dataset* FER2013 versi folder gambar sudah tersedia di folder `dataset`, sehingga tidak perlu diunduh lagi.
    *Dataset* ini berasal dari https://www.kaggle.com/datasets/msambare/fer2013 dengan susunan berikut:
@@ -147,11 +147,21 @@ Catatan:
 
 ## Cara Memakai Photobooth
 
-Jalankan program dari folder proyek:
+Jalankan dari folder proyek di PowerShell:
 
 ```
-.venv\Scripts\python.exe photobooth_gui.py
+.\.venv\Scripts\python.exe photobooth_gui.py
 ```
+
+Atau aktifkan `.venv` dulu, lalu jalankan seperti biasa:
+
+```
+.\.venv\Scripts\Activate.ps1
+python photobooth_gui.py
+```
+
+Jika `Activate.ps1` ditolak dengan pesan *running scripts is disabled on this system*, pakai cara pertama yang tidak
+perlu mengaktifkan `.venv`.
 
 Dalam beberapa detik, jendela **Photobooth Ekspresi** terbuka. Gambar kamera tampil di kiri, sedangkan panel
 perintah, strip foto, dan tombol ada di kanan. Jangan tutup PowerShell selama *photobooth* dipakai, karena program
