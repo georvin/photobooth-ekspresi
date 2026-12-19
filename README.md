@@ -11,6 +11,8 @@
 
 Program Studi S1 Teknik Informatika, Universitas Negeri Surabaya, 2026
 
+**Video demo:** https://youtu.be/HZJGSNVdy8Y
+
 ## Tentang Proyek
 
 *Photobooth* ini memberi perintah ekspresi secara berurutan, yaitu *happy*, *surprise*, lalu *angry*. Foto diambil
@@ -39,6 +41,8 @@ tidak ada foto uji yang juga ada di data latih, sehingga hasil uji model bisa di
 | `dataset/` | *Dataset* FER2013 versi folder gambar, berisi folder `train/` dan `test/` dengan 7 ekspresi (lihat bagian Persiapan) |
 | `data_fer2013_5kelas_lengkap.npz` | Semua foto 5 ekspresi beserta nama filenya, hasil pembacaan folder `dataset` oleh notebook 01b |
 | `data_fer2013_5kelas_bersih.npz` | Data bersih hasil notebook 01b, dipakai oleh notebook 02 dan 03 |
+| `FACE_EXPRESSION_RECOGNITION-KELOMPOK6-CHAPTER6.pdf` | Slide presentasi proyek |
+| `Laporan_Photobooth_Ekspresi_chapter6_kelompok6.pdf` | Laporan proyek |
 
 Yang **tidak** ada di repository:
 
@@ -47,11 +51,32 @@ Yang **tidak** ada di repository:
 | `.venv/` | Folder library Python yang hanya bisa dipakai di laptop pembuatnya. Buat ulang dengan langkah Persiapan |
 | `hasil_foto/` | Berisi foto hasil *photobooth* |
 
+## Mengunduh Repository
+
+1. Pasang Git dari https://git-scm.com/downloads/win. Jalankan installer, klik **Next** di setiap halaman tanpa
+   mengubah pilihan, lalu klik **Install** dan **Finish**.
+2. Buka PowerShell (klik **Start**, ketik `PowerShell`, lalu tekan Enter), kemudian jalankan:
+
+   ```
+   git clone https://github.com/georvin/photobooth-ekspresi
+   cd photobooth-ekspresi
+   ```
+
+   Ukuran repository sekitar 180 MB karena berisi *dataset* (sekitar 35 ribu foto) dan dua file `.npz`, jadi proses
+   ini butuh beberapa menit. Semua perintah berikutnya dijalankan di folder `photobooth-ekspresi`.
+
+Tanpa Git, repository juga bisa diunduh lewat tombol **Code** → **Download ZIP** di halaman GitHub, lalu diekstrak.
+Nama folder hasil ekstrak menjadi `photobooth-ekspresi-main`, jadi buka PowerShell di folder tersebut.
+
 ## Persiapan
 
 Proyek ini dibuat di Windows dengan Python 3.13.14.
 
 1. Pasang Python 3.13.
+   - Buka https://www.python.org/downloads/windows/, cari **Python 3.13.14**, lalu klik
+     **Download Windows installer (64-bit)**.
+   - Saat installer terbuka, centang **Add python.exe to PATH** di bagian bawah, lalu klik **Install Now**.
+   - Tutup dan buka lagi PowerShell, lalu jalankan `python --version`. Hasil yang benar: `Python 3.13.14`.
 2. Buka PowerShell di folder proyek, lalu buat folder `.venv` dan pasang library dengan versi yang sama seperti saat
    proyek dibuat:
 
@@ -63,6 +88,10 @@ Proyek ini dibuat di Windows dengan Python 3.13.14.
 
    Perintah di atas memasang PyTorch versi CPU. Proyek ini dilatih dengan PyTorch versi CUDA 13.2 di GPU NVIDIA
    RTX 4060. Untuk memakai GPU NVIDIA, pasang PyTorch versi CUDA sesuai petunjuk di https://pytorch.org.
+
+   Pemasangan library mengunduh sekitar 300 MB dan butuh sekitar 5 sampai 15 menit, tergantung kecepatan internet.
+   Pemasangan berhasil jika baris terakhir diawali `Successfully installed`. Folder `.venv` tidak perlu diaktifkan,
+   karena semua perintah di README ini langsung memanggil `.venv\Scripts\python.exe`.
 
 3. *Dataset* FER2013 versi folder gambar sudah tersedia di folder `dataset`, sehingga tidak perlu diunduh lagi.
    *Dataset* ini berasal dari https://www.kaggle.com/datasets/msambare/fer2013 dengan susunan berikut:
@@ -80,6 +109,14 @@ Proyek ini dibuat di Windows dengan Python 3.13.14.
 Notebook dijalankan di VS Code atau Jupyter dengan kernel Python dari folder `.venv`. Jalankan semua sel dari atas
 ke bawah.
 
+Langkah menjalankan notebook di VS Code:
+
+1. Pasang ekstensi **Python** dan **Jupyter** di VS Code.
+2. Buka folder proyek lewat **File** → **Open Folder**.
+3. Buka file notebook, klik **Select Kernel** di kanan atas, pilih **Python Environments**, lalu pilih `.venv`
+   (Python 3.13.14).
+4. Klik **Run All** untuk menjalankan semua sel dari atas ke bawah.
+
 | No | File | Membutuhkan | Menghasilkan |
 |---|---|---|---|
 | 1 | `01_kenalan_dataset.ipynb` | folder `dataset` | 2 gambar di `gambar_laporan` |
@@ -95,6 +132,8 @@ Catatan:
 1. Notebook 01 hanya membuat gambar untuk laporan. Notebook 01b tidak membutuhkan hasil notebook 01.
 2. Saat pertama dijalankan, notebook 01b membaca semua foto selama sekitar 10 menit. Setelah itu, data dibaca dari
    file `.npz` dalam beberapa detik.
+   Karena file `data_fer2013_5kelas_lengkap.npz` sudah ada di repository, notebook 01b langsung membaca data dari
+   file tersebut tanpa membaca ulang semua foto.
 3. Pelatihan di notebook 02 memakan waktu sekitar 47 menit dengan GPU RTX 4060, dan jauh lebih lama tanpa GPU.
    Menjalankan ulang notebook 02 akan menimpa file `models/model_a_cnn.pth`.
 4. Model hasil pelatihan sudah ada di folder `models`. Jadi, untuk mencoba *photobooth* saja, *dataset* tidak
@@ -108,11 +147,42 @@ Catatan:
 
 ## Cara Memakai Photobooth
 
+Jalankan program dari folder proyek:
+
+```
+.venv\Scripts\python.exe photobooth_gui.py
+```
+
+Dalam beberapa detik, jendela **Photobooth Ekspresi** terbuka. Gambar kamera tampil di kiri, sedangkan panel
+perintah, strip foto, dan tombol ada di kanan. Jangan tutup PowerShell selama *photobooth* dipakai, karena program
+ikut tertutup.
+
 1. Tekan tombol **Mulai** atau tombol Enter (khusus `photobooth_gui.py`).
 2. Ikuti perintah secara berurutan: *happy*, *surprise*, lalu *angry*.
 3. Kotak hijau di wajah berarti ekspresi sudah sesuai dengan keyakinan di atas 50%. Kotak merah berarti belum. Jika
    ada beberapa orang, semua wajah harus hijau.
 4. Tahan ekspresi. Hitung mundur 3, 2, 1 berjalan, lalu foto diambil otomatis dan disimpan di folder `hasil_foto`.
+5. Perintah berikutnya muncul otomatis. Setelah ketiga perintah selesai, panel menampilkan **Sesi selesai!**
+6. Klik **Buka folder foto** untuk melihat hasilnya di File Explorer, lalu klik **Sesi baru (N)** untuk sesi
+   berikutnya atau **Keluar (Q)** untuk menutup program.
+
+Rincian cara kerja:
+
+- Sebelum tombol **Mulai** ditekan, wajah belum dinilai. Di atas kotak wajah tertulis ekspresi yang ditebak model
+  beserta tingkat keyakinannya, misalnya `happy 87%`.
+- Hitung mundur baru berjalan setelah semua kotak hijau selama setengah detik. Jika ekspresi berubah lebih dari
+  setengah detik saat hitung mundur berjalan, hitungan dibatalkan dan diulang dari awal.
+- Setiap sesi disimpan di folder baru `hasil_foto\sesi_YYYYMMDD_HHMMSS` (tanggal dan jam sesi), berisi
+  `1_happy.jpg`, `2_surprise.jpg`, dan `3_angry.jpg`. Foto disimpan tanpa kotak dan tulisan.
+- Perintah yang dilewati dengan tombol S tidak menghasilkan foto.
+- Versi sederhana `photobooth.py` langsung dimulai tanpa tombol **Mulai**, dengan tombol S, N, dan Q yang sama.
+
+Tips supaya ekspresi mudah dikenali:
+
+- *Happy*: tersenyum lebar sampai gigi terlihat.
+- *Surprise*: buka mata lebar-lebar dan buka mulut.
+- *Angry*: turunkan dan kerutkan alis, tatap kamera dengan tajam, lalu rapatkan bibir. Ekspresi ini paling sulit
+  dikenali model, jadi tunjukkan dengan jelas.
 
 | Tombol keyboard | Fungsi |
 |---|---|
@@ -120,6 +190,35 @@ Catatan:
 | S | Melewati perintah yang sedang berjalan |
 | N | Memulai sesi baru setelah sesi selesai |
 | Q | Keluar dari program |
+
+Tombol di layar (khusus `photobooth_gui.py`):
+
+| Tombol | Fungsi |
+|---|---|
+| **Mulai** | Memulai sesi foto, sama dengan tombol Enter |
+| **Lewati (S)** | Melewati perintah yang sedang berjalan, tanpa foto |
+| **Sesi baru (N)** | Menyiapkan sesi baru dengan folder baru, aktif setelah sesi selesai |
+| **Buka folder foto** | Membuka folder foto di File Explorer |
+| **Keluar (Q)** | Mematikan kamera dan menutup program |
+
+Tombol keyboard hanya berfungsi jika jendela *photobooth* sedang aktif. Klik jendelanya sekali jika tombol keyboard
+tidak merespons.
+
+## Kalau Ada Masalah
+
+| Masalah | Solusi |
+|---|---|
+| `python` tidak dikenali, atau Microsoft Store terbuka | Pasang ulang Python 3.13.14 dan centang **Add python.exe to PATH**, lalu tutup dan buka lagi PowerShell |
+| `python --version` menampilkan versi selain 3.13 | Buat `.venv` dengan `& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m venv .venv`, lalu lanjutkan Persiapan langkah 2 |
+| `git` tidak dikenali | Tutup dan buka lagi PowerShell setelah memasang Git. Jika masih belum dikenali, pasang ulang Git |
+| Pemasangan library gagal dengan pesan `No matching distribution found` | Folder `.venv` dibuat dengan Python selain 3.13. Hapus dengan `Remove-Item -Recurse -Force .venv`, buat ulang dengan Python 3.13, lalu ulangi Persiapan langkah 2 |
+| PowerShell menampilkan pesan bahwa `.venv\Scripts\python.exe` tidak dikenali | PowerShell tidak berada di folder proyek. Jalankan `cd photobooth-ekspresi` lebih dulu |
+| `ModuleNotFoundError`, misalnya `No module named 'cv2'` | Jalankan program dengan `.venv\Scripts\python.exe`, bukan dengan `python` biasa |
+| Pesan **Kamera tidak bisa dibuka** | Tutup aplikasi lain yang memakai kamera (Zoom, Google Meet, Microsoft Teams, aplikasi Camera). Pastikan izin kamera aktif di **Settings > Privacy & security > Camera**, termasuk **Let desktop apps access your camera** |
+| Gambar kamera hitam | Buka penutup kamera atau aktifkan kamera lewat tombol di *keyboard*, lalu jalankan ulang program |
+| Panel menampilkan **Tidak ada wajah terdeteksi** | Dekatkan wajah, tambah cahaya dari arah depan, dan hadapkan wajah ke kamera |
+| Kotak di wajah tetap merah | Tunjukkan ekspresi lebih jelas (lihat tips di atas) atau lewati perintah dengan tombol S |
+| Baris `[ WARN:... setPreferableTarget ...]` di PowerShell | Peringatan biasa dari OpenCV, program tetap berjalan normal |
 
 ## Hasil Utama
 
