@@ -36,13 +36,14 @@ tidak ada foto uji yang juga ada di data latih, sehingga hasil uji model bisa di
 | `models/face_detection_yunet_2026may.onnx` | Model YuNet untuk mendeteksi wajah di kamera |
 | `gambar_laporan/` | Gambar hasil notebook yang dipakai di laporan |
 | `catatan_foto_kembar.csv` | Daftar 3.698 foto yang termasuk kelompok foto kembar, beserta status (dibuang atau disimpan) dan alasannya |
+| `dataset/` | *Dataset* FER2013 versi folder gambar, berisi folder `train/` dan `test/` dengan 7 ekspresi (lihat bagian Persiapan) |
+| `data_fer2013_5kelas_lengkap.npz` | Semua foto 5 ekspresi beserta nama filenya, hasil pembacaan folder `dataset` oleh notebook 01b |
+| `data_fer2013_5kelas_bersih.npz` | Data bersih hasil notebook 01b, dipakai oleh notebook 02 dan 03 |
 
 Yang **tidak** ada di repository:
 
 | File atau folder | Alasan |
 |---|---|
-| `dataset/` | Ukurannya besar (lebih dari 35 ribu foto). Unduh sendiri dari Kaggle (lihat bagian Persiapan) |
-| `data_fer2013_5kelas_lengkap.npz` dan `data_fer2013_5kelas_bersih.npz` | Ukurannya 62 sampai 67 MB. Kedua file dibuat ulang otomatis oleh notebook 01b |
 | `.venv/` | Folder library Python yang hanya bisa dipakai di laptop pembuatnya. Buat ulang dengan langkah Persiapan |
 | `hasil_foto/` | Berisi foto hasil *photobooth* |
 
@@ -63,8 +64,8 @@ Proyek ini dibuat di Windows dengan Python 3.13.14.
    Perintah di atas memasang PyTorch versi CPU. Proyek ini dilatih dengan PyTorch versi CUDA 13.2 di GPU NVIDIA
    RTX 4060. Untuk memakai GPU NVIDIA, pasang PyTorch versi CUDA sesuai petunjuk di https://pytorch.org.
 
-3. Unduh *dataset* FER2013 versi folder gambar dari https://www.kaggle.com/datasets/msambare/fer2013, lalu ekstrak
-   ke folder `dataset` di dalam folder proyek dengan susunan berikut:
+3. *Dataset* FER2013 versi folder gambar sudah tersedia di folder `dataset`, sehingga tidak perlu diunduh lagi.
+   *Dataset* ini berasal dari https://www.kaggle.com/datasets/msambare/fer2013 dengan susunan berikut:
 
    ```
    dataset/
